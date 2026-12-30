@@ -1,0 +1,7 @@
+import { useEffect, useRef, useState } from 'react';
+import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+export function PdfPreview({url}: {url:string}) {
+ const ref=useRef<HTMLDivElement>(null); const [status,setStatus]=useState('Opening your PDF…');
+ useEffect(()=>{let disposed=false;let destroy=()=>{};const host=ref.current;if(!host)return;async function render(){if(!host)return;try{const pdfjs=await import('pdfjs-dist');if(disposed)return;pdfjs.GlobalWorkerOptions.workerSrc=workerUrl;const task=pdfjs.getDocument({url});destroy=()=>{void task.destroy();};const doc=await task.promise;if(disposed)return;host.replaceChildren();for(let number=1;number<=doc.numPages;number++){const page=await doc.getPage(number);if(disposed)return;const canvas=document.createElement('canvas');canvas.setAttribute('aria-label',`Original CV, page ${number}`);canvas.setAttribute('role','img');const scale=Math.min(2,devicePixelRatio||1);const viewport=page.getViewport({scale:1.35*scale});canvas.width=viewport.width;canvas.height=viewport.height;const context=canvas.getContext('2d');if(!context)throw new Error();host.appendChild(canvas);await page.render({canvasContext:context,viewport}).promise;}if(!disposed)setStatus('');}catch{if(!disposed)setStatus('Preview unavailable. Please open or download the original PDF below.');}}void render();return()=>{disposed=true;destroy();};},[url]);
+ return <><p className="pdf-loading" role="status">{status}</p><div ref={ref} className="pdf-rendered" aria-label="Original CV preview"/></>;
+}
