@@ -17,6 +17,8 @@ import { Route as ResumeRouteImport } from './routes/resume'
 import { Route as SiteCheckingRouteImport } from './routes/site-checking'
 import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
+import { Route as SiteCheckingIndexRouteImport } from './routes/site-checking.index'
+import { Route as SiteCheckingSlugRouteImport } from './routes/site-checking.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -58,6 +60,16 @@ const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => ProjectsRoute,
 } as any)
+const SiteCheckingIndexRoute = SiteCheckingIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SiteCheckingRoute,
+} as any)
+const SiteCheckingSlugRoute = SiteCheckingSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => SiteCheckingRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -65,18 +77,21 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/resume': typeof ResumeRoute
-  '/site-checking': typeof SiteCheckingRoute
+  '/site-checking': typeof SiteCheckingRouteWithChildren
   '/projects/$slug': typeof ProjectsSlugRoute
+  '/site-checking/$slug': typeof SiteCheckingSlugRoute
   '/projects/': typeof ProjectsIndexRoute
+  '/site-checking/': typeof SiteCheckingIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/resume': typeof ResumeRoute
-  '/site-checking': typeof SiteCheckingRoute
   '/projects/$slug': typeof ProjectsSlugRoute
+  '/site-checking/$slug': typeof SiteCheckingSlugRoute
   '/projects': typeof ProjectsIndexRoute
+  '/site-checking': typeof SiteCheckingIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -85,9 +100,11 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/resume': typeof ResumeRoute
-  '/site-checking': typeof SiteCheckingRoute
+  '/site-checking': typeof SiteCheckingRouteWithChildren
   '/projects/$slug': typeof ProjectsSlugRoute
+  '/site-checking/$slug': typeof SiteCheckingSlugRoute
   '/projects/': typeof ProjectsIndexRoute
+  '/site-checking/': typeof SiteCheckingIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -99,16 +116,19 @@ export interface FileRouteTypes {
     | '/resume'
     | '/site-checking'
     | '/projects/$slug'
+    | '/site-checking/$slug'
     | '/projects/'
+    | '/site-checking/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/contact'
     | '/resume'
-    | '/site-checking'
     | '/projects/$slug'
+    | '/site-checking/$slug'
     | '/projects'
+    | '/site-checking'
   id:
     | '__root__'
     | '/'
@@ -118,7 +138,9 @@ export interface FileRouteTypes {
     | '/resume'
     | '/site-checking'
     | '/projects/$slug'
+    | '/site-checking/$slug'
     | '/projects/'
+    | '/site-checking/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -127,7 +149,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
   ResumeRoute: typeof ResumeRoute
-  SiteCheckingRoute: typeof SiteCheckingRoute
+  SiteCheckingRoute: typeof SiteCheckingRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -188,6 +210,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsSlugRouteImport
       parentRoute: typeof ProjectsRoute
     }
+    '/site-checking/': {
+      id: '/site-checking/'
+      path: '/'
+      fullPath: '/site-checking/'
+      preLoaderRoute: typeof SiteCheckingIndexRouteImport
+      parentRoute: typeof SiteCheckingRoute
+    }
+    '/site-checking/$slug': {
+      id: '/site-checking/$slug'
+      path: '/$slug'
+      fullPath: '/site-checking/$slug'
+      preLoaderRoute: typeof SiteCheckingSlugRouteImport
+      parentRoute: typeof SiteCheckingRoute
+    }
   }
 }
 
@@ -205,13 +241,27 @@ const ProjectsRouteWithChildren = ProjectsRoute._addFileChildren(
   ProjectsRouteChildren,
 )
 
+interface SiteCheckingRouteChildren {
+  SiteCheckingSlugRoute: typeof SiteCheckingSlugRoute
+  SiteCheckingIndexRoute: typeof SiteCheckingIndexRoute
+}
+
+const SiteCheckingRouteChildren: SiteCheckingRouteChildren = {
+  SiteCheckingSlugRoute: SiteCheckingSlugRoute,
+  SiteCheckingIndexRoute: SiteCheckingIndexRoute,
+}
+
+const SiteCheckingRouteWithChildren = SiteCheckingRoute._addFileChildren(
+  SiteCheckingRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
   ProjectsRoute: ProjectsRouteWithChildren,
   ResumeRoute: ResumeRoute,
-  SiteCheckingRoute: SiteCheckingRoute,
+  SiteCheckingRoute: SiteCheckingRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

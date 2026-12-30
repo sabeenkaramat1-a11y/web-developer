@@ -9,10 +9,11 @@ export function BackToTop() {
 }
 
 const answers: [RegExp, string][] = [
+  [/where|location|city|lahore|kahan/i, 'Sabeen is based in Kahna Nau, Lahore, Punjab, Pakistan.'],
   [/tim|avail|hour|when|active|kab/i, 'Sabeen is available every day from 5:00 AM to 11:00 PM, Pakistan Time.'],
   [/check|test|review|quality/i, 'Professional site checking is one of Sabeen’s strengths. She reviews code, Lighthouse performance, accessibility, SEO, layout, responsiveness, links and forms, and has worked on websites together with freelancers.'],
   [/skill|html|css|java|tech/i, 'Sabeen works with HTML5, CSS3 and JavaScript (ES6+), builds responsive layouts and does professional site checking.'],
-  [/intern|experience|work/i, 'She has completed three frontend internships: Progree, HexSoftwares and Horizon TeachX, and has worked on projects with freelancers.'],
+  [/intern|experience|work/i, 'She has completed several frontend internships: Progree, Syntecxhub, HexSoftwares, Zayan Soft Tech and Horizon TeachX, and has worked on projects with freelancers.'],
   [/project|built|website|shop|commerce/i, 'Her work includes Hadi Sweets, Velora and Tempesta. Open the Projects page to see them all.'],
   [/stud|educat|degree|train/i, 'She is doing a BS in International Relations, completed ICS (Physics) in 2025 and trained in web development at Arfa Kareem Technology Incubator.'],
   [/tool|git|vercel|code|ai/i, 'Her tools include VS Code, Git, GitHub, Vercel, Hostinger, ChatGPT, Claude and Google AI Studio.'],
