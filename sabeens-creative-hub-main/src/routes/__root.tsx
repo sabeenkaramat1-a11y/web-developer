@@ -109,7 +109,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <head><script dangerouslySetInnerHTML={{ __html: "addEventListener('click',function h(e){if(e.target.closest&&e.target.closest('.welcome button'))window.__enter=true},true)" }} />
+      <head><script dangerouslySetInnerHTML={{ __html: "addEventListener('click',function h(e){if(e.target.closest&&e.target.closest('.welcome button')){window.__enter=true;var w=document.querySelector('.welcome');if(w)w.classList.add('w-out')}},true)" }} />
         <HeadContent />
       </head>
       <body>

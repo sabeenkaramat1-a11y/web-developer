@@ -570,3 +570,4 @@ html[data-enter] .welcome button{animation:twinkle 1s infinite}
 .lb-controls{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:10px}
 .lb-close{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px}
 @media(prefers-reduced-motion:reduce){.co-list h3 span,.co-logo,.co-list p{transition:none}}
+.w-aurora{filter:none;opacity:.55;background:radial-gradient(circle at 35% 35%,#8b5cf666,transparent 30%),radial-gradient(circle at 70% 55%,#22d3ee55,transparent 30%),radial-gradient(circle at 45% 70%,#ec489933,transparent 28%)}
