@@ -8,7 +8,7 @@ export function Welcome() {
   useEffect(() => { document.body.style.overflow = open ? 'hidden' : ''; return () => { document.body.style.overflow = ''; }; }, [open]);
   const enter = () => {
     window.scrollTo(0, 0); setLeaving(true);
-    setTimeout(() => { setOpen(false); window.dispatchEvent(new Event('portfolio-entered')); }, 1800);
+    setTimeout(() => { setOpen(false); window.dispatchEvent(new Event('portfolio-entered')); }, 600);
   };
   useEffect(() => { const w = window as unknown as { __enter?: boolean }; if (w.__enter) { w.__enter = false; enter(); } }, []);
   if (!open) return null;

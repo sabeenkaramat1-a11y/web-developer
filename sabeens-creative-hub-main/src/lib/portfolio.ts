@@ -7,7 +7,7 @@ export const education = [
 ];
 
 export const projects = [
-  { slug: 'hadi-sweets', title: 'Hadi Sweets — Local Business Website', subtitle: 'A real sweet & breakfast shop in Lahore, live on Google. Built for a real client.', category: 'Client Work', badge: 'LIVE CLIENT PROJECT', image: '/projects/hadi-sweets.webp', url: 'https://hadi-sweet.vercel.app/', tags: ['HTML', 'CSS', 'JavaScript'], objective: 'Give a real neighbourhood sweet shop a welcoming online home where customers can see the menu, find the location and order quickly.', problem: 'Local customers needed a simple way to check the menu, timings and location, and to call or message the shop directly.', features: ['Menu highlights with a moving item strip', 'One-tap Call and WhatsApp ordering', 'Location, owners and gallery sections'] },
+  { slug: 'hadi-sweets', title: 'Hadi Sweets — Local Business Website', subtitle: 'A real sweet & breakfast shop in Lahore, live on Google. The client was very happy with this website.', category: 'Client Work', badge: 'LIVE CLIENT PROJECT', image: '/projects/hadi-sweets.webp', url: 'https://hadi-sweet.vercel.app/', tags: ['HTML', 'CSS', 'JavaScript'], objective: 'Give a real neighbourhood sweet shop a welcoming online home where customers can see the menu, find the location and order quickly.', problem: 'Local customers needed a simple way to check the menu, timings and location, and to call or message the shop directly.', features: ['Menu highlights with a moving item strip', 'One-tap Call and WhatsApp ordering', 'Location, owners and gallery sections'] },
   { slug: 'tempesta-supercar', title: 'Tempesta — Supercar Showcase', subtitle: 'A cinematic, performance-driven car experience.', category: 'Websites', badge: 'LIVE PROJECT', image: '/projects/tempesta-supercar.webp', url: 'https://lamberginni-website.vercel.app/', tags: ['HTML', 'CSS', 'JavaScript'], objective: 'Build a bold, premium showcase that presents a supercar with luxury-brand presence.', problem: 'Luxury products need a mood and pace that feels as refined as the product itself.', features: ['Full-screen cinematic hero', 'Bold editorial typography', 'Smooth, performance-themed sections'] },
   { slug: 'spice-arena', title: 'Spice Arena — Restaurant Website', subtitle: 'Royal dining, from spice to memory.', category: 'Websites', badge: 'LIVE PROJECT', image: '/projects/spice-arena.webp', url: 'https://spice-arena.vercel.app/', tags: ['HTML', 'CSS', 'JavaScript'], objective: 'Create an inviting restaurant website that communicates a royal dining atmosphere.', problem: 'A restaurant’s website must spark appetite and make the menu and experience easy to explore.', features: ['Atmospheric food-first visuals', 'Menu and dining experience sections', 'Responsive layout for mobile guests'] },
   { slug: 'velora-beauty', title: 'Velora — Beauty E-commerce Store', subtitle: 'Clean beauty, real results.', category: 'E-commerce', badge: 'LIVE PROJECT', image: '/projects/velora-beauty.webp', url: 'https://beauty-e-commerce-pi.vercel.app/', tags: ['HTML', 'CSS', 'JavaScript'], objective: 'Design a soft, elegant online store for a clean-beauty skincare brand.', problem: 'Shoppers need to discover products quickly while trusting the brand’s look and feel.', features: ['Product-first storefront', 'Gentle, brand-led visual style', 'Clear shopping interactions'] },
@@ -26,7 +26,7 @@ export const internships: { name: string; note: string; url?: string }[] = [
   { name: 'Syntecxhub', note: 'Remote one-month internship in frontend development.', url: 'https://www.syntecxhub.com/' },
   { name: 'HexSoftwares', note: 'Remote frontend development tasks and practical web work.', url: 'https://hexsoftwares.com/' },
   { name: 'Zayan Soft Tech', note: 'Frontend development internship.', url: 'https://zayansofttech.com/' },
-  { name: 'Horizon TeachX', note: 'Frontend development internship.' },
+  { name: 'Horizon TeachX', note: 'Frontend development internship.', url: 'https://horizontechx.com/' },
 ];
 // Add pictures to public/proofs/ and list them as { src, caption }.
 export const siteFolders: { name: string; about: string; link?: string; images: { src: string; caption: string }[] }[] = [
@@ -106,7 +106,7 @@ export const siteFolders: { name: string; about: string; link?: string; images: 
 // Add only real feedback from real clients here.
 // Each card is Sabeen's own summary. Replace with a client's exact words only when they have sent them.
 export const testimonials: { name: string; text: string }[] = [
-  { name: 'Gulam Abbas · Hadi Sweets', text: 'Client project: the live Hadi Sweets website for a sweet and breakfast shop in Lahore.' },
+  { name: 'Gulam Abbas · Hadi Sweets', text: 'I built the live Hadi Sweets website for him, and he was very happy with it.' },
   { name: 'Devil · Site checking', text: 'I checked this client’s website.' },
   { name: 'Zohaib Nawaz · Site checking', text: 'I checked Zohaib Nawaz’s projects, looking at design, function and performance.' },
   { name: 'Noreen Eman · Site checking', text: 'I checked Noreen Eman’s website, reviewing how it looks and works.' },
